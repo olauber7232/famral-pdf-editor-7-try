@@ -1,0 +1,23 @@
+select tab and text tab me mulitple line select nhi kar pa rha hoo . ek bar me ek hi line select ho rhi hai . kaee lines me to puri line bhi select nhi ho rhi hai . esa lagta hai jaise text ek group me load ho rhe hai and ek bar ek hi group select kiya ja skta hai . multiple line select karne ka logic create karo . problem samjho uske bad better solution dundo . . ees problem ko fix karne ke liye maine previous ai agent ko 20 bar se jyada promt di but bo ek bar bhi fix nhi kar paye eesiliye pahle problem ko dunde .
+
+text tab me pdf ke khali space par click karne par text likhne ki functionality provide karo without any navigation ui . direct text on pdf by clicking on any empty space
+
+text tab me maine first lines par click karke text add kiya , jyada text add karne par first line ke extra text ko secong line par shift hona tha and second ko third , third ko foutth ... so on . but first line ke extra text second line par shift ho rhe hai , lekin secong libe third par , third line fourth par shift nhi huee jise text secong lke upar hi shift ho gaye . aa second screenshot me dekh sakte ho kaise extra text second line ke text ke top par shift ho gaye . ek proeblem aur hai ki text likhne ke liye line select ki , two alphabhate likhe uske bad mouse ka cursor automatically line ki starting par shift ho gaya and text likhne par text starting me hi write ho rha hai .
+
+text tab par colour select karne par colour apply nhi ho rha hai text par .
+
+select tab me bound box ko remove karkke normal select karne ka prcess ho and oos par hi tool kam kare and multiple lines select kar sake .
+
+sign , image , markdown tab se added image , sign , shapes ko drag to resize and cursor moving functionality add karo . currently ye object ek hi axis par load ho rhi hai and move karna , size editing karna possible nhi hai .
+
+third screenshot me dekh sakte ho draw tab me two toolbar show ho rhe hai . pdf ke andar toolbar ko remove karo . right side me tool panel me draw toolbar ke andar drawing karke add karne ka koee sense nhi banta hai . toolbar ke andar hi drawing and add drawing ki functionality remove karo . drawing direct pdf me apply hogi . toolbar tool panel me hi rahega .
+
+markdown tab me shapes me aur bhi jyada shapes add karo specailly box , right , wrong etc jitni bhi shapes possible ho sake utni jyada shapes add karo
+
+9.pagetool ke sare features working banao merge , split , rearrange and rotate . een features ko working banao .
+10. compress ko bhi working banao
+
+last ke screenshot me dekh sakte ho protect tab par click karte hi error aa rha hai . ees error ko hatao and ees feature ko working banao .
+convert tab ke features ko wokring banao
+download karne edited file download nhi ho rhi hai . original pdf hi download ho rhi hai .
+note - dhyan rahe ki maine pdf ko editable banane ka process bahut mehnat se banaya oosme editing dhyan karne zarurat padne par choti si mistake bhi bhari pad sakti hai

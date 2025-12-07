@@ -1,0 +1,55 @@
+ain dekh raha hoon ki aapko text selection mein issue aa raha hai. Let me explain the current logic and solution:
+
+1. Bound Box Creation Logic
+Aapke screenshot mein jo blue outline boxes dikh rahe hain, wo text items ke around bounding boxes hain. Ye boxes create hote hain based on:
+
+Canvas.tsx - Line 481-513 mein:
+
+<div
+  data-item-id={textItem.id}
+  contentEditable={activeTool === "text"}
+  style={{
+    fontSize: `${textItem.fontSize}px`,
+    fontFamily: textItem.fontFamily || "Arial",
+    width: 'auto',
+    maxWidth: `${dimensions.width - textItem.x - 20}px`,
+    minWidth: '20px',
+    minHeight: `${textItem.fontSize * 1.4}px`,
+    outline: isSelected ? "1px solid #3b82f6" : ...,
+    // ... other styles
+  }}
+>
+Ye bound boxes har individual text item ke liye create hote hain. Jab PDF load hota hai, to pdfTextExtractor.ts har text element ko separate EditableTextItem banata hai with its own position (x, y) and dimensions (width, height).
+
+Problem: PDF extraction ke dauran, har word ya text chunk ko alag-alag item banaya jata hai, isliye aap multiple lines ko ek saath select nahi kar pa rahe.
+
+2. Multi-line Text Selection Logic
+Current code mein selection sirf individual bound box ke andar work karta hai kyunki:
+
+Har text item ek separate <div> hai
+Native browser selection contiguous DOM elements ko hi select kar pata hai
+Lekin aapke text items absolute positioned hain with gaps
+Solution Without Editing Code:
+Problem Root Cause:
+
+Jab PDF se text extract hota hai (pdfTextExtractor.ts), wo har text ko individual items mein split karta hai
+Ye items Canvas mein separate divs ke form mein render hote hain
+Browser ka native selection in separate divs ke beech work nahi karta properly
+Recommended Approach:
+
+Bound boxes ko hamesha ke liye delete karne ki zarurat nahi hai. Instead:
+
+Select tool use karte waqt, aap Ctrl + Click karke multiple text items select kar sakte ho (current implementation supports this)
+Agar aap continuous multi-line text chahte ho, to PDF extraction logic ko modify karna hoga to merge adjacent text items into paragraphs
+Current Selection Capability:
+
+Single text item: Direct click
+Multiple text items: Ctrl/Cmd + Click on each item
+Browser text selection: Works only within one bound box
+Agar aap chahte ho ki bound boxes ke across bhi selection kaam kare, to selection box drag implement karna hoga (like desktop apps), but that requires code changes jo aapne mana kiya hai.
+
+Summary:
+
+Bound boxes create hote hain because PDF extraction creates individual EditableTextItem for each text chunk
+Multi-line selection bound boxes ke across kaam nahi karta because of separate DOM elements with absolute positioning
+Solution: Either use Ctrl+Click for multi-select, ya code changes karke selection box drag feature add karna hoga
